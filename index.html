@@ -116,10 +116,15 @@
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(26px, 4.2vw, 40px);
+      font-size: clamp(22px, 4.2vw, 40px);
       line-height: 1.3;
       margin: 0 0 16px;
       font-weight: 800;
+    }
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: clamp(1.25rem, 5.2vw, 1.5rem);
+      }
     }
     .hero p.lead {
       font-size: clamp(15px, 2vw, 18px);
@@ -455,7 +460,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <span class="hero-badge">関東（東京・神奈川・埼玉・千葉）のアマチュア楽団 × 奏者マッチング</span>
+        <span class="hero-badge">全国のアマチュア楽団 × 奏者マッチング</span>
         <h1>弾きたい楽団が、LINEで見つかる。<br>欲しいパートへ、想いが届く。</h1>
         <p class="lead" style="text-wrap:pretty;">
           オトマッチは、全国の交響楽団・室内楽団・アンサンブルの募集情報と奏者を結ぶ、新しい<span style="display:inline-block;">マッチングプラットフォーム</span>です。
