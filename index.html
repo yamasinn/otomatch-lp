@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オトマッチ（Otomatch）｜関東のアマチュアオーケストラ・室内楽団と奏者をつなぐ</title>
+  <meta name="description" content="関東のアマチュアオーケストラ・室内楽団の団員募集・トラ（エキストラ）依頼をLINEで完結。奏者は完全無料、楽団は初回90日無料トライアルで公式認定・音楽履歴書応募受付・逆スカウトを利用できます。">
+  <meta property="og:title" content="オトマッチ（Otomatch）｜オーケストラ団員・トラ募集マッチング">
+  <meta property="og:description" content="奏者はLINEで完全無料・音楽履歴書でワンタップ応募。楽団は初回90日無料で公式認定・Web応募審査・急募逆スカウトが利用できます。">
+  <meta property="og:type" content="website">
+  <script>
+    // =========================================================================
+    // ▼ 公開URL設定（デプロイ前に以下の2つの定数を実際の本番URLへ差し替えてください）
+    // =========================================================================
+    const LINE_ADD_URL = "https://line.me/R/ti/p/@YOUR_LINE_ID"; // TODO: LINE公式アカウントの友だち追加URLに差し替え
+    const ORCHESTRA_PORTAL_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec?mode=orchestra"; // TODO: GAS WebアプリのデプロイURL（?mode=orchestra）に差し替え
+  </script>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142843;
+      --gold: #c88a2b;
+      --gold-hover: #b27820;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .brand span.sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #2a4f7c 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200, 138, 43, 0.2);
+      border: 1px solid rgba(200, 138, 43, 0.7);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4.2vw, 40px);
+      line-height: 1.3;
+      margin: 0 0 16px;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 720px;
+      margin: 0 0 32px;
+    }
+    .hero-ctas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 680px;
+    }
+    .cta-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .cta-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-line {
+      background: #06c755;
+      color: #fff;
+    }
+    .btn-line:hover { background: #05b34c; }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .cta-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 8px;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Steps */
+    .steps-wrap {
+      margin-top: 36px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .steps-title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 20px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(200, 138, 43, 0.12);
+    }
+    .plan-tag {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .plan-tag.soon {
+      background: #64748b;
+    }
+    .plan-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 8px;
+    }
+    .plan-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .plan-price span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .plan-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      min-height: 36px;
+    }
+    .plan-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      font-size: 14px;
+      flex: 1;
+    }
+    .plan-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .plan-list li:last-child { border-bottom: none; }
+    .plan-note-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 12px;
+    }
+    .faq-q:hover { background: #f8fafc; }
+    .faq-icon {
+      font-size: 18px;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: #475569;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 36px 0;
+      font-size: 13px;
+      text-align: center;
+    }
+    footer a { color: #fde68a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span>🎻 オトマッチ</span>
+        <span class="sub">関東版</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#players">奏者の方へ</a>
+        <a href="#orchestras">楽団担当者様へ</a>
+        <a href="#pricing">料金プラン</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">関東（東京・神奈川・埼玉・千葉）のアマチュア楽団 × 奏者マッチング</span>
+        <h1>弾きたい楽団が、LINEで見つかる。<br>欲しいパートへ、想いが届く。</h1>
+        <p class="lead">
+          オトマッチは、関東の交響楽団・室内楽団・アンサンブルの募集情報と奏者を結ぶマッチングプラットフォームです。
+          奏者は完全無料で募集検索・応募ができ、楽団担当者は初回90日無料トライアルで公式認定や逆スカウトをご活用いただけます。
+        </p>
+        <div class="hero-ctas">
+          <div class="cta-card">
+            <div class="cta-card-title">🎻 奏者の方へ（完全無料・LINE完結）</div>
+            <a class="btn btn-line" data-cta="line" href="#" target="_blank" rel="noopener noreferrer">LINE友だち追加して募集を探す</a>
+            <div class="cta-note">※ アプリインストール不要・登録後すぐ検索できます</div>
+          </div>
+          <div class="cta-card">
+            <div class="cta-card-title">🎼 楽団担当者様へ（初回90日無料）</div>
+            <a class="btn btn-gold" data-cta="orchestra" href="#" target="_blank" rel="noopener noreferrer">楽団ポータルへ（公式認定・情報更新）</a>
+            <div class="cta-note">※ 期間終了後の自動課金・勝手な請求はありません</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Players -->
+    <section id="players">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">For Players</span>
+          <h2>🎻 個人奏者の方へ（ずっと完全無料）</h2>
+          <p>パートと活動エリアをLINEで選ぶだけ。あなたの経験や条件に合う楽団・トラ依頼に出会えます。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-icon">💬</span>
+            <h3>LINEだけで完結</h3>
+            <p>「高座渋谷」「土曜夜」「マーラー」など駅名や曲目・曜日でも簡単検索。新着募集や急募情報もLINEで受け取れます。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📝</span>
+            <h3>音楽履歴書でワンタップ応募</h3>
+            <p>約1分で作成できる「音楽履歴書」を登録しておけば、公式認定楽団へ専用ページ＆テンプレート付きでスムーズに応募できます。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🎺</span>
+            <h3>急募トラ・パート逆スカウト</h3>
+            <p>「トラ条件」を事前登録しておくと、条件に合う楽団から本番・GPのみのトラ依頼や急募パートの特別招待がLINEに届きます。</p>
+          </div>
+        </div>
+
+        <div class="steps-wrap">
+          <p class="steps-title">ご利用はかんたん3ステップ</p>
+          <div class="grid-3">
+            <div class="card">
+              <span class="step-badge">STEP 1</span>
+              <h3>LINE友だち追加</h3>
+              <p>下のボタンからオトマッチ公式LINEを追加します。</p>
+            </div>
+            <div class="card">
+              <span class="step-badge">STEP 2</span>
+              <h3>パート・エリア＆履歴書登録</h3>
+              <p>担当楽器と希望エリアを選択。音楽履歴書やトラ条件もタップで登録できます。</p>
+            </div>
+            <div class="card">
+              <span class="step-badge">STEP 3</span>
+              <h3>募集検索・応募／スカウト受信</h3>
+              <p>マッチ度の高い楽団を検索して応募。条件に合う急募オファーもLINEに届きます。</p>
+            </div>
+          </div>
+          <div style="max-width:340px;margin:24px auto 0;">
+            <a class="btn btn-line" data-cta="line" href="#" target="_blank" rel="noopener noreferrer">🎻 無料でLINE登録を始める</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orchestras -->
+    <section id="orchestras" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">For Orchestras</span>
+          <h2>🎼 楽団・運営担当者様へ</h2>
+          <p>自動収集・掲載済みの自団情報を引き継いで更新するだけ。面倒な初期入力の手間なく、すぐに奏者募集を強化できます。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-icon">🔍</span>
+            <h3>自動掲載データの検索＆更新（初回90日無料）</h3>
+            <p>まず自団を検索して選ぶだけの2ステップ。既存データを引き継いで最新情報へ更新すると、初回90日間の公式認定トライアルが即座に有効になります。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">✅</span>
+            <h3>音楽履歴書での応募受付＆Web審査</h3>
+            <p>公式認定バッジが表示され、奏者から「音楽履歴書」が届きます。専用のWeb審査画面から「見学案内OK」「オーディション案内」をワンクリックでLINE返信できます。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📣</span>
+            <h3>急募パート・トラ逆スカウト</h3>
+            <p>エリアとパートを選ぶと送信前の該当人数をリアルタイム表示。「トラ依頼」時は本番日・謝礼条件も明記でき、30日以内送信済み除外でスパムも防ぎます。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📄</span>
+            <h3>チラシ挟み込み受付対応</h3>
+            <p>楽団登録フォームで「チラシ挟み込みの受付可否（相互優先／片道相談可）」や集合時間・枚数条件を登録でき、演奏会広報の連携準備にも活用できます。</p>
+          </div>
+        </div>
+        <div style="max-width:380px;margin:28px auto 0;">
+          <a class="btn btn-navy" data-cta="orchestra" href="#" target="_blank" rel="noopener noreferrer">🎼 楽団ポータルへ（情報更新・公式認定）</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">Pricing</span>
+          <h2>💎 楽団向け料金プラン</h2>
+          <p>すべてのプランで<strong>自動課金・自動更新はありません</strong>。90日無料トライアル終了後に勝手にご請求が発生することはありませんので安心してご利用いただけます。</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-name">基本掲載プラン</div>
+            <div class="plan-price">0円 <span>/ ずっと無料</span></div>
+            <p class="plan-sub">検索結果への掲載と公式URLへの誘導</p>
+            <ul class="plan-list">
+              <li>・楽団情報・募集パートの掲載</li>
+              <li>・公式サイトURL・問い合わせ先への誘導</li>
+              <li>・募集情報の随時更新</li>
+            </ul>
+            <div class="plan-note-box">※ 90日トライアル終了後に継続手続きをしない場合、自動でこの無料プランへ戻ります。</div>
+          </div>
+
+          <div class="plan-card featured">
+            <span class="plan-tag">初回90日間 無料トライアル</span>
+            <div class="plan-name">✅ 公式認定プラン</div>
+            <div class="plan-price">年額 3,000円 <span>/ 買い切り</span></div>
+            <p class="plan-sub">自動更新なし ／ 初回登録から90日間は無料トライアル</p>
+            <ul class="plan-list">
+              <li>・<strong>「✅ 公式認定」</strong>バッジの表示</li>
+              <li>・奏者の「音楽履歴書」応募受付＆Web審査画面</li>
+              <li>・急募パート・トラ逆スカウト送信（初期3回まで無料）</li>
+            </ul>
+            <div class="plan-note-box">※ 期間終了後の自動課金なし。継続決済機能は現在準備中です。</div>
+          </div>
+
+          <div class="plan-card">
+            <span class="plan-tag soon">準備中・近日公開</span>
+            <div class="plan-name">🔥 急募ブースト</div>
+            <div class="plan-price">1,500円 <span>/ 30日間</span></div>
+            <p class="plan-sub">演奏会前や急ぎのトラ募集時のスポットオプション（自動更新なし）</p>
+            <ul class="plan-list">
+              <li>・期間中「✅ 公式認定」＋履歴書受付が有効</li>
+              <li>・検索結果の上位優先表示（🔥 急募PR）</li>
+              <li>・逆スカウト送信枠 +5回追加・1回上限20名へ拡大</li>
+            </ul>
+            <div class="plan-note-box">※ 現在決済システム準備中のため、新規お申し込みは一時停止しています。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">FAQ</span>
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Q. 個人奏者の利用は本当にずっと無料ですか？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              はい、募集の検索、音楽履歴書の作成・応募、トラ条件の登録、急募スカウトの受信まで、基本機能はすべて完全無料でご利用いただけます。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Q. すでに自動掲載されている自団の情報を更新するにはどうすればよいですか？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              「楽団ポータル」から「① 公式認定を有効化・楽団情報を登録／更新する」へ進み、ステップ1の検索ボックスから自団名を検索して選択してください。既存の掲載データがフォームに自動入力され、そのまま最新情報へ上書き更新できます。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Q. 初回90日間の無料トライアルが終わると自動で課金されますか？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              いいえ、クレジットカード登録は不要で、自動課金・自動更新は一切ありません。91日目以降は無料の基本掲載プラン（公式URL誘導のみ）へ自動で戻ります。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Q. 掲載情報の削除や修正を依頼したい場合はどうすればよいですか？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              募集情報の修正は楽団ポータルの登録・更新フォームからいつでも行えます。掲載の取り下げ・削除をご希望の場合は、公式LINEアカウントまたは楽団ポータル記載のお問い合わせ先までご連絡ください。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 8px;">🎻 <strong>オトマッチ（Otomatch）</strong> — 関東のアマチュアオーケストラ・室内楽団マッチング</p>
+      <p style="margin:0;">
+        <a data-cta="line" href="#" target="_blank" rel="noopener noreferrer">奏者向けLINE</a> ｜
+        <a data-cta="orchestra" href="#" target="_blank" rel="noopener noreferrer">楽団担当者ポータル</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('[data-cta="line"]').forEach(function (el) {
+        el.setAttribute("href", LINE_ADD_URL);
+      });
+      document.querySelectorAll('[data-cta="orchestra"]').forEach(function (el) {
+        el.setAttribute("href", ORCHESTRA_PORTAL_URL);
+      });
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq-item");
+          if (item) item.classList.toggle("open");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
