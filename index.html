@@ -14,6 +14,9 @@
     // =========================================================================
     const LINE_ADD_URL = "https://line.me/R/ti/p/@YOUR_LINE_ID"; // TODO: LINE公式アカウントの友だち追加URLに差し替え（oke-crawler内に未記載）
     const ORCHESTRA_PORTAL_URL = "https://script.google.com/macros/s/AKfycbwyY7_7ySJrbGuPGtrw9mh3_jAD4AvOtDiVnF57OXWv5gqPWwPbAmUft0oSNNFFDxbRPA/exec?mode=orchestra";
+    const CONTACT_USER = "otomatch.info";
+    const CONTACT_DOMAIN = "gmail.com";
+    const CONTACT_EMAIL = CONTACT_USER + "@" + CONTACT_DOMAIN;
   </script>
   <style>
     :root {
@@ -650,7 +653,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              募集情報の修正は楽団ポータルの登録・更新フォームからいつでも行えます。掲載の取り下げ・削除をご希望の場合は、公式LINEアカウントまたは楽団ポータル記載のお問い合わせ先までご連絡ください。
+              募集情報の修正は楽団ポータルの登録・更新フォームからいつでも行えます。掲載の取り下げ・削除やその他のお問い合わせは、運営窓口メール（<a data-contact-email href="#" style="color:var(--navy);font-weight:700;"></a>）までご連絡ください。
             </div>
           </div>
         </div>
@@ -665,6 +668,7 @@
         <a data-cta="line" href="#" target="_blank" rel="noopener noreferrer">奏者向けLINE</a> ｜
         <a data-cta="orchestra" href="#" target="_blank" rel="noopener noreferrer">楽団担当者ポータル</a>
       </p>
+      <p style="margin:10px 0 0;">お問い合わせ（楽団担当者様・掲載修正依頼など）：<a data-contact-email href="#"></a></p>
     </div>
   </footer>
 
@@ -675,6 +679,10 @@
       });
       document.querySelectorAll('[data-cta="orchestra"]').forEach(function (el) {
         el.setAttribute("href", ORCHESTRA_PORTAL_URL);
+      });
+      document.querySelectorAll("[data-contact-email]").forEach(function (el) {
+        el.textContent = CONTACT_EMAIL;
+        el.setAttribute("href", "mailto:" + CONTACT_EMAIL);
       });
       document.querySelectorAll(".faq-q").forEach(function (btn) {
         btn.addEventListener("click", function () {
