@@ -201,9 +201,14 @@
     }
     .sec-head p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 760px;
       margin: 0 auto;
       font-size: 15px;
+      text-wrap: balance;
+    }
+    .pc-only { display: inline; }
+    @media (max-width: 680px) {
+      .pc-only { display: none; }
     }
 
     .grid-3 {
@@ -237,6 +242,9 @@
       font-size: 14px;
       color: #475569;
       margin: 0;
+      overflow-wrap: anywhere;
+      line-break: strict;
+      text-wrap: pretty;
     }
 
     /* Steps */
@@ -450,12 +458,12 @@
           <div class="card">
             <span class="card-icon">💬</span>
             <h3>LINEだけで完結</h3>
-            <p>「高座渋谷」「土曜夜」「マーラー」など駅名や曲目・曜日でも簡単検索。新着募集や急募情報もLINEで受け取れます。</p>
+            <p>「渋谷」「横浜」「土曜夜」「マーラー」など駅名や曲目・曜日でも簡単検索。新着募集や急募情報もLINEで受け取れます。</p>
           </div>
           <div class="card">
             <span class="card-icon">📝</span>
             <h3>音楽履歴書でワンタップ応募</h3>
-            <p>約1分で作成できる「音楽履歴書」を登録しておけば、公式認定楽団へ専用ページ＆テンプレート付きでスムーズに応募できます。</p>
+            <p>約1分で作成できる「音楽履歴書」を登録しておけば、公式認定楽団へ専用ページ＆テンプレート付きで応募できます。</p>
           </div>
           <div class="card">
             <span class="card-icon">🎺</span>
