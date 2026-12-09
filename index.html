@@ -256,6 +256,16 @@
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
+    .grid-center {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .grid-center > .card {
+      flex: 1 1 290px;
+      max-width: 340px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -539,9 +549,9 @@
         <div class="sec-head">
           <span class="sec-kicker">For Orchestras</span>
           <h2>🎼 楽団・運営担当者様へ</h2>
-          <p>自動収集・掲載済みの自団情報を引き継いで更新するだけ。面倒な初期入力の手間なく、すぐに奏者募集を強化できます。<br />常設オーケストラだけでなく、演奏会に向けた企画オケ・単発プロジェクトの募集にも対応しています。</p>
+          <p>自動収集・掲載済みの自団情報を引き継いで更新するだけ。面倒な初期入力の手間なく、すぐに奏者募集を強化できます。</p>
         </div>
-        <div class="grid-2">
+        <div class="grid-center">
           <div class="card">
             <span class="card-icon">🔍</span>
             <h3>自動掲載データの検索＆更新（初回90日無料）</h3>
@@ -561,6 +571,11 @@
             <span class="card-icon">📄</span>
             <h3>チラシ挟み込み受付対応</h3>
             <p>楽団登録フォームで「チラシ挟み込みの受付可否（相互優先／片道相談可）」や集合時間・枚数条件を登録でき、演奏会広報の連携準備にも活用できます。</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🎻</span>
+            <h3>企画オケ・単発プロジェクト対応</h3>
+            <p>常設の楽団だけでなく、演奏会本番に向けた企画オーケストラや単発プロジェクトの団員・トラ募集にも対応。新規登録から最短数分で募集を開始できます。</p>
           </div>
         </div>
         <div style="max-width:380px;margin:28px auto 0;">
