@@ -16,6 +16,7 @@
     // =========================================================================
     const LINE_ADD_URL = "https://lin.ee/xoPwg8i";
     const ORCHESTRA_PORTAL_URL = "https://script.google.com/macros/s/AKfycbwyY7_7ySJrbGuPGtrw9mh3_jAD4AvOtDiVnF57OXWv5gqPWwPbAmUft0oSNNFFDxbRPA/exec?mode=orchestra";
+    const PUBLIC_DATA_URL = ORCHESTRA_PORTAL_URL.replace(/\?mode=orchestra$/, "") + "?mode=public_data";
     const CONTACT_USER = "otomatch.info";
     const CONTACT_DOMAIN = "gmail.com";
     const CONTACT_EMAIL = CONTACT_USER + "@" + CONTACT_DOMAIN;
@@ -448,6 +449,240 @@
       text-align: center;
     }
     footer a { color: #fde68a; text-decoration: none; }
+
+    /* Web Try Search */
+    .search-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .filter-group {
+      margin-bottom: 16px;
+    }
+    .filter-group:last-of-type {
+      margin-bottom: 0;
+    }
+    .filter-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .filter-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .search-input-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+    .search-reset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .search-reset-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .search-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .search-status-bar strong {
+      color: var(--navy);
+    }
+    .search-state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #e2e8f0;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .orch-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .orch-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.5;
+    }
+    .badge-urgent {
+      background: #dc2626;
+      color: #fff;
+    }
+    .badge-recruiting {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .badge-unconfirmed {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .badge-verified {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .badge-project {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    .orch-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .orch-meta {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .orch-parts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .part-tag {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .orch-links {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .orch-links a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .orch-links a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .search-cta-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .search-cta-box p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .search-cta-box .btn-line {
+      max-width: 380px;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -458,6 +693,7 @@
         <span class="sub">関東版</span>
       </a>
       <nav class="nav-links">
+        <a href="#try-search">Web試し検索</a>
         <a href="#players">奏者の方へ</a>
         <a href="#orchestras">楽団担当者様へ</a>
         <a href="#pricing">料金プラン</a>
@@ -487,6 +723,78 @@
             <a class="btn btn-gold" data-cta="orchestra" href="#" target="_blank" rel="noopener noreferrer">楽団ポータルへ（公式認定・更新）</a>
             <div class="cta-note">※ 期間終了後の自動課金・勝手な請求はありません</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Try Search -->
+    <section id="try-search" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">Try Search</span>
+          <h2>🔍 まずはWebで試し検索</h2>
+          <p>LINE登録の前に、現在公開中の楽団・募集情報をエリアやパートで試しに検索できます。</p>
+        </div>
+
+        <div class="search-panel">
+          <div class="filter-group">
+            <span class="filter-label">エリア</span>
+            <div class="chip-row" data-filter-group="area">
+              <button type="button" class="filter-chip active" data-value="all">すべて</button>
+              <button type="button" class="filter-chip" data-value="東京">東京</button>
+              <button type="button" class="filter-chip" data-value="神奈川">神奈川</button>
+              <button type="button" class="filter-chip" data-value="埼玉">埼玉</button>
+              <button type="button" class="filter-chip" data-value="千葉">千葉</button>
+              <button type="button" class="filter-chip" data-value="北関東">北関東</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">パート</span>
+            <div class="chip-row" data-filter-group="part">
+              <button type="button" class="filter-chip active" data-value="all">すべて</button>
+              <button type="button" class="filter-chip" data-value="Vn">Vn</button>
+              <button type="button" class="filter-chip" data-value="Va">Va</button>
+              <button type="button" class="filter-chip" data-value="Vc">Vc</button>
+              <button type="button" class="filter-chip" data-value="Cb">Cb</button>
+              <button type="button" class="filter-chip" data-value="木管">木管</button>
+              <button type="button" class="filter-chip" data-value="金管">金管</button>
+              <button type="button" class="filter-chip" data-value="打楽器">打楽器</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">種別</span>
+            <div class="chip-row" data-filter-group="type">
+              <button type="button" class="filter-chip active" data-value="all">すべて</button>
+              <button type="button" class="filter-chip" data-value="project">企画オケ</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="searchKeywordInput">フリーワード（曲名・曜日・楽団名）</label>
+            <div class="search-input-wrap">
+              <input id="searchKeywordInput" class="search-input" type="search" placeholder="例：マーラー / 土曜 / 横浜 / 市民交響楽団">
+              <button id="searchResetBtn" type="button" class="search-reset-btn">条件をリセット</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="searchStatusBar" class="search-status-bar" style="display:none;">
+          <span id="searchCountText"></span>
+          <span>※ 最大10件までプレビュー表示しています</span>
+        </div>
+
+        <div id="searchResultsContainer">
+          <div class="search-state-box">
+            <div class="spinner" aria-hidden="true"></div>
+            <div>最新の募集データを読み込んでいます...</div>
+          </div>
+        </div>
+
+        <div class="search-cta-box">
+          <p>全件の検索や「音楽履歴書」でのワンタップ応募、急募・新着通知は公式LINEで無料利用できます。</p>
+          <a class="btn btn-line" data-cta="line" href="#" target="_blank" rel="noopener noreferrer">もっと詳しく探す・新着通知をLINEで受け取る</a>
         </div>
       </div>
     </section>
@@ -712,7 +1020,253 @@
           if (item) item.classList.toggle("open");
         });
       });
+
+      initPublicWebSearch();
     });
+
+    function initPublicWebSearch() {
+      var resultsEl = document.getElementById("searchResultsContainer");
+      var statusBarEl = document.getElementById("searchStatusBar");
+      var countTextEl = document.getElementById("searchCountText");
+      var keywordInput = document.getElementById("searchKeywordInput");
+      var resetBtn = document.getElementById("searchResetBtn");
+      if (!resultsEl) return;
+
+      var state = {
+        items: [],
+        loaded: false,
+        area: "all",
+        part: "all",
+        type: "all",
+        keyword: ""
+      };
+
+      var AREA_KEYWORDS = {
+        "東京": ["東京", "新宿", "渋谷", "世田谷", "杉並", "中野", "豊島", "文京", "練馬", "板橋", "品川", "目黒", "大田", "江東", "墨田", "台東", "江戸川", "葛飾", "千代田", "中央", "港", "町田", "調布", "府中", "三鷹", "武蔵野", "立川", "八王子", "多摩", "23区"],
+        "神奈川": ["神奈川", "横浜", "川崎", "相模原", "厚木", "藤沢", "茅ヶ崎", "平塚", "鎌倉", "横須賀", "小田原", "湘南"],
+        "埼玉": ["埼玉", "さいたま", "浦和", "大宮", "川口", "川越", "所沢", "越谷", "草加", "春日部"],
+        "千葉": ["千葉", "市川", "船橋", "浦安", "習志野", "松戸", "柏", "流山", "我孫子"],
+        "北関東": ["茨城", "栃木", "群馬", "水戸", "つくば", "土浦", "宇都宮", "小山", "高崎", "前橋", "太田"]
+      };
+
+      var PART_KEYWORDS = {
+        "Vn": ["vn", "ヴァイオリン", "バイオリン", "violin"],
+        "Va": ["va", "ヴィオラ", "ビオラ", "viola"],
+        "Vc": ["vc", "チェロ", "cello"],
+        "Cb": ["cb", "コントラバス", "contrabass"],
+        "木管": ["fl", "ob", "cl", "fg", "フルート", "オーボエ", "クラリネット", "ファゴット", "バスーン", "木管", "flute", "oboe", "clarinet", "bassoon"],
+        "金管": ["hr", "tp", "tb", "tu", "tuba", "ホルン", "トランペット", "トロンボーン", "チューバ", "テューバ", "金管", "horn", "trumpet", "trombone"],
+        "打楽器": ["perc", "timp", "打楽器", "パーカッション", "ティンパニ", "percussion", "timpani"]
+      };
+
+      function normalizeText(str) {
+        return String(str || "").normalize("NFKC").toLowerCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHttpUrl(url) {
+        var s = String(url || "").trim();
+        return /^https?:\/\//i.test(s) ? s : "";
+      }
+
+      function matchesArea(itemArea, filterArea) {
+        if (filterArea === "all") return true;
+        var norm = normalizeText(itemArea);
+        if (!norm) return false;
+        var kws = AREA_KEYWORDS[filterArea] || [filterArea];
+        return kws.some(function (kw) {
+          return norm.indexOf(normalizeText(kw)) !== -1;
+        });
+      }
+
+      function matchesPart(instruments, filterPart) {
+        if (filterPart === "all") return true;
+        if (!Array.isArray(instruments) || instruments.length === 0) return false;
+        var kws = PART_KEYWORDS[filterPart] || [filterPart];
+        return instruments.some(function (inst) {
+          var norm = normalizeText(inst);
+          return kws.some(function (kw) {
+            if (kw.length <= 2) {
+              return norm === kw || norm.indexOf(kw + " ") === 0 || norm.indexOf(kw + "/") !== -1;
+            }
+            return norm.indexOf(kw) !== -1;
+          });
+        });
+      }
+
+      function isProjectOrch(item) {
+        var freq = normalizeText(item.concert_frequency);
+        var name = normalizeText(item.name);
+        return freq.indexOf("単発") !== -1 || freq.indexOf("企画") !== -1 || name.indexOf("企画") !== -1;
+      }
+
+      function matchesKeyword(item, keyword) {
+        var trimmed = normalizeText(keyword).trim();
+        if (!trimmed) return true;
+        var tokens = trimmed.split(/\s+/).filter(Boolean);
+        if (tokens.length === 0) return true;
+        var haystack = normalizeText([
+          item.name,
+          item.area,
+          item.practice_days,
+          item.next_concert,
+          item.concert_frequency,
+          Array.isArray(item.instruments) ? item.instruments.join(" ") : ""
+        ].join(" "));
+        return tokens.every(function (tok) {
+          return haystack.indexOf(tok) !== -1;
+        });
+      }
+
+      function renderResults() {
+        if (!state.loaded) return;
+
+        var filtered = state.items.filter(function (item) {
+          if (!matchesArea(item.area, state.area)) return false;
+          if (!matchesPart(item.instruments, state.part)) return false;
+          if (state.type === "project" && !isProjectOrch(item)) return false;
+          if (!matchesKeyword(item, state.keyword)) return false;
+          return true;
+        });
+
+        var preview = filtered.slice(0, 10);
+        statusBarEl.style.display = "flex";
+        countTextEl.innerHTML = "該当 <strong>" + filtered.length + "</strong> 件中 <strong>" + preview.length + "</strong> 件を表示";
+
+        if (preview.length === 0) {
+          resultsEl.innerHTML =
+            '<div class="search-state-box">' +
+            "条件に一致する楽団が見つかりませんでした。<br>" +
+            "条件を緩めるか、公式LINEで詳細検索をお試しください。" +
+            "</div>";
+          return;
+        }
+
+        resultsEl.innerHTML = '<div class="result-grid">' + preview.map(function (item) {
+          var status = String(item.status || "募集中");
+          var statusClass = status === "急募"
+            ? "badge-urgent"
+            : (status === "活動中・募集要確認" ? "badge-unconfirmed" : "badge-recruiting");
+          var badgesHtml = '<span class="badge ' + statusClass + '">' + escapeHtml(status) + "</span>";
+          if (item.is_verified) {
+            badgesHtml += '<span class="badge badge-verified">公式認定</span>';
+          }
+          if (isProjectOrch(item)) {
+            badgesHtml += '<span class="badge badge-project">企画オケ</span>';
+          }
+
+          var partsHtml = "";
+          if (Array.isArray(item.instruments) && item.instruments.length > 0) {
+            partsHtml = '<div class="orch-parts">' +
+              item.instruments.slice(0, 8).map(function (p) {
+                return '<span class="part-tag">' + escapeHtml(p) + "</span>";
+              }).join("") +
+              (item.instruments.length > 8 ? '<span class="part-tag">他' + (item.instruments.length - 8) + "パート</span>" : "") +
+              "</div>";
+          } else {
+            partsHtml = '<div class="orch-parts"><span class="part-tag">募集パート要確認</span></div>';
+          }
+
+          var metaLines = [];
+          metaLines.push("<li>📍 エリア：" + escapeHtml(item.area || "要確認") + "</li>");
+          if (item.practice_days && item.practice_days !== "要確認") {
+            metaLines.push("<li>🗓 練習日：" + escapeHtml(item.practice_days) + "</li>");
+          }
+          if (item.next_concert) {
+            metaLines.push("<li>🎼 次回公演：" + escapeHtml(item.next_concert) + "</li>");
+          } else if (item.concert_frequency && item.concert_frequency !== "要確認") {
+            metaLines.push("<li>🎵 活動形態：" + escapeHtml(item.concert_frequency) + "</li>");
+          }
+
+          var recruitUrl = safeHttpUrl(item.recruit_url);
+          var snsUrl = safeHttpUrl(item.sns_url);
+          var links = [];
+          if (recruitUrl) {
+            links.push('<a href="' + escapeHtml(recruitUrl) + '" target="_blank" rel="noopener noreferrer">募集・公式サイトを見る ↗</a>');
+          }
+          if (snsUrl && snsUrl !== recruitUrl) {
+            links.push('<a href="' + escapeHtml(snsUrl) + '" target="_blank" rel="noopener noreferrer">公式SNS ↗</a>');
+          }
+
+          return (
+            '<article class="orch-card">' +
+              '<div class="orch-badges">' + badgesHtml + "</div>" +
+              '<h3 class="orch-name">' + escapeHtml(item.name || "名称未設定") + "</h3>" +
+              partsHtml +
+              '<ul class="orch-meta">' + metaLines.join("") + "</ul>" +
+              (links.length > 0 ? '<div class="orch-links">' + links.join("") + "</div>" : "") +
+            "</article>"
+          );
+        }).join("") + "</div>";
+      }
+
+      document.querySelectorAll("[data-filter-group]").forEach(function (groupEl) {
+        var groupKey = groupEl.getAttribute("data-filter-group");
+        groupEl.querySelectorAll(".filter-chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            groupEl.querySelectorAll(".filter-chip").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            state[groupKey] = btn.getAttribute("data-value") || "all";
+            renderResults();
+          });
+        });
+      });
+
+      if (keywordInput) {
+        keywordInput.addEventListener("input", function () {
+          state.keyword = keywordInput.value || "";
+          renderResults();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state.area = "all";
+          state.part = "all";
+          state.type = "all";
+          state.keyword = "";
+          if (keywordInput) keywordInput.value = "";
+          document.querySelectorAll("[data-filter-group]").forEach(function (groupEl) {
+            groupEl.querySelectorAll(".filter-chip").forEach(function (btn) {
+              btn.classList.toggle("active", btn.getAttribute("data-value") === "all");
+            });
+          });
+          renderResults();
+        });
+      }
+
+      fetch(PUBLIC_DATA_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.items)) {
+            throw new Error("Invalid payload");
+          }
+          state.items = data.items;
+          state.loaded = true;
+          renderResults();
+        })
+        .catch(function () {
+          statusBarEl.style.display = "none";
+          resultsEl.innerHTML =
+            '<div class="search-state-box">' +
+            "現在Webプレビュー用の募集データを読み込めませんでした。<br>" +
+            "下のボタンから公式LINEを追加いただくと、最新の全楽団データから直接検索できます。" +
+            "</div>";
+        });
+    }
   </script>
 </body>
 </html>
