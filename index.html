@@ -782,7 +782,7 @@
 
         <div id="searchStatusBar" class="search-status-bar" style="display:none;">
           <span id="searchCountText"></span>
-          <span>※ 最大10件までプレビュー表示しています</span>
+          <span>※ 最大9件までプレビュー表示しています</span>
         </div>
 
         <div id="searchResultsContainer">
@@ -1137,7 +1137,7 @@
           return true;
         });
 
-        var preview = filtered.slice(0, 10);
+        var preview = filtered.slice(0, 9);
         statusBarEl.style.display = "flex";
         countTextEl.innerHTML = "該当 <strong>" + filtered.length + "</strong> 件中 <strong>" + preview.length + "</strong> 件を表示";
 
